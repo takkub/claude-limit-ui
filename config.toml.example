@@ -6,4 +6,4 @@ always_on_top = true
 theme = "dark"
 
 [poll]
-interval = 60
+interval = 120

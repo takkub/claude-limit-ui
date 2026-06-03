@@ -7,6 +7,10 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+import re
+import shutil
+import subprocess
+
 import httpx
 
 from app.platform_dirs import user_data_dir
@@ -18,9 +22,31 @@ _CLIENT_ID = "9d1c250a-e61b-44d9-88ed-5944d1962f5e"
 _HEADERS_BASE = {
     "anthropic-beta": "oauth-2025-04-20",
     "x-app": "cli",
-    "user-agent": "claude-cli/2.1.146 (external, cli)",
 }
 _TIMEOUT = httpx.Timeout(connect=5.0, read=10.0, write=10.0, pool=5.0)
+_DEFAULT_USER_AGENT = "claude-cli/2.1.146 (external, cli)"
+_cached_ua: str | None = None
+
+
+def _detect_cli_version() -> str | None:
+    try:
+        exe = shutil.which("claude")
+        if not exe:
+            return None
+        result = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=5)
+        match = re.search(r"(\d+\.\d+\.\d+)", result.stdout)
+        return match.group(1) if match else None
+    except Exception:
+        return None
+
+
+def _resolve_user_agent() -> str:
+    global _cached_ua
+    if _cached_ua is not None:
+        return _cached_ua
+    ver = _detect_cli_version()
+    _cached_ua = f"claude-cli/{ver} (external, cli)" if ver else _DEFAULT_USER_AGENT
+    return _cached_ua
 
 _log = logging.getLogger(__name__)
 
@@ -177,7 +203,7 @@ def fetch_usage() -> UsageData | None:
             token = _refresh_and_persist(raw, rt)
         resp = httpx.get(
             _USAGE_URL,
-            headers={**_HEADERS_BASE, "Authorization": f"Bearer {token}"},
+            headers={**_HEADERS_BASE, "user-agent": _resolve_user_agent(), "Authorization": f"Bearer {token}"},
             timeout=_TIMEOUT,
         )
         resp.raise_for_status()

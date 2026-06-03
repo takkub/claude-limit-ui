@@ -33,7 +33,7 @@ class WindowConfig:
 @dataclass
 class AppConfig:
     window: WindowConfig
-    poll_interval: int = 60
+    poll_interval: int = 120
 
 
 def log_path() -> Path:
@@ -54,7 +54,7 @@ def _default_toml() -> str:
         'theme = "dark"\n'
         "\n"
         "[poll]\n"
-        "interval = 60\n"
+        "interval = 120\n"
     )
 
 
@@ -83,7 +83,7 @@ def load_config() -> AppConfig:
         )
         return AppConfig(
             window=window_cfg,
-            poll_interval=int(poll.get("interval", 60)),
+            poll_interval=int(poll.get("interval", 120)),
         )
     except Exception as exc:
         _log.error("Failed to load config from %s: %s", path, exc)
