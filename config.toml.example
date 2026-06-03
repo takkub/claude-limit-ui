@@ -1,0 +1,9 @@
+[window]
+x = 100
+y = 100
+opacity = 0.92
+always_on_top = true
+theme = "dark"
+
+[poll]
+interval = 60
