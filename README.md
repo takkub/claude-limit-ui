@@ -4,6 +4,26 @@ Floating window แสดง usage limits ของ Claude plan แบบ real-t
 
 ---
 
+## ⚠️ ก่อนใช้ — ต้องมี Claude Code
+
+แอปนี้**ไม่ได้ใช้ API key** — อ่าน OAuth token จาก `~/.claude/.credentials.json` (ไฟล์ที่ Claude Code สร้างไว้เมื่อ login) แล้วดึง usage limit ของบัญชีคุณเองโดยตรง
+
+- **ต้องติดตั้ง [Claude Code](https://docs.anthropic.com/en/docs/claude-code/getting-started) + login ก่อน** ไม่งั้นแอปจะขึ้น `— offline —` ไม่มีข้อมูล
+- ไม่ต้องตั้ง API key เอง ไม่ต้องแก้ config — แค่ login Claude Code ไว้ก็พอ
+- แอปส่ง request ไปที่ `api.anthropic.com` เท่านั้น (endpoint เดียวกับ Claude CLI) ไม่มีการส่ง token ออกไปที่อื่น
+
+---
+
+## 📥 ดาวน์โหลด (สำหรับคนทั่วไปที่ไม่ได้ build เอง)
+
+1. โหลด `claude-limit-ui.exe` จากหน้า **[Releases](../../releases)** ของ repo
+2. **Windows SmartScreen อาจเตือน** `Windows protected your PC / Unknown publisher` (เพราะ exe ไม่ได้ sign) → กด **More info → Run anyway** เพื่อรัน
+   - ปลอดภัย — เป็น open-source ดูโค้ดได้ทั้งหมดใน repo นี้
+3. วางไฟล์ที่ไหนก็ได้ ดับเบิลคลิกเปิดได้เลย
+   - config และ log สร้างอัตโนมัติที่ `%APPDATA%\claude-limit-ui\`
+
+---
+
 ## ติดตั้ง & รัน
 
 ### Windows (PowerShell)

@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import httpx
+
+from app.platform_dirs import user_data_dir
 
 _CRED_PATH = Path.home() / ".claude" / ".credentials.json"
 _USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
@@ -48,7 +49,7 @@ def _parse_retry_after(value: str | None) -> float | None:
 def _setup_logging() -> None:
     if _log.handlers:
         return
-    log_dir = Path(os.environ.get("APPDATA", str(Path.home()))) / "claude-limit-ui"
+    log_dir = user_data_dir()
     log_dir.mkdir(parents=True, exist_ok=True)
     handler = logging.FileHandler(log_dir / "app.log", encoding="utf-8")
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
