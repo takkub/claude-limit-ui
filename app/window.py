@@ -163,6 +163,18 @@ class FloatingWindow:
         root.wm_attributes("-topmost", cfg.window.always_on_top)
         root.wm_attributes("-alpha", cfg.window.opacity)
         root.geometry(f"+{cfg.window.x}+{cfg.window.y}")
+        root.update_idletasks()
+        screen_w = root.winfo_screenwidth()
+        screen_h = root.winfo_screenheight()
+        win_w = root.winfo_width()
+        win_h = root.winfo_height()
+        if win_w > 1 and win_h > 1:
+            new_x = max(0, min(cfg.window.x, max(0, screen_w - win_w)))
+            new_y = max(0, min(cfg.window.y, max(0, screen_h - win_h)))
+            if new_x != cfg.window.x or new_y != cfg.window.y:
+                root.geometry(f"+{new_x}+{new_y}")
+                cfg.window.x = new_x
+                cfg.window.y = new_y
         root.configure(bg=_BG)
         root.resizable(False, False)
 
